@@ -34,7 +34,8 @@ app.get("/articles", (req, res) => {
       console.error("Error GET /articles:", err);
       res.status(500).json(err);
     } else {
-      res.json(result);
+      // Di pg, baris data disimpan di result.rows
+      res.json(result.rows);
     }
   });
 });
@@ -43,7 +44,8 @@ app.get("/articles", (req, res) => {
 app.post("/articles", (req, res) => {
   const { title, content, writer } = req.body;
 
-  db.query("INSERT INTO articles(title, content, writer) VALUES (?, ?, ?)", [title, content, writer], (err, result) => {
+  // Menggunakan placeholder $1, $2, $3 untuk PostgreSQL
+  db.query("INSERT INTO articles(title, content, writer) VALUES ($1, $2, $3)", [title, content, writer], (err, result) => {
     if (err) {
       console.error("Error POST /articles:", err);
       res.status(500).json(err);
@@ -67,7 +69,8 @@ app.put("/articles/:id", (req, res) => {
 
   const { title, content, writer } = req.body;
 
-  db.query("UPDATE articles SET title=?, content=?, writer=? WHERE id=?", [title, content, writer, id], (err, result) => {
+  // Menggunakan placeholder $1, $2, $3, $4 untuk PostgreSQL
+  db.query("UPDATE articles SET title=$1, content=$2, writer=$3 WHERE id=$4", [title, content, writer, id], (err, result) => {
     if (err) {
       console.error("Error PUT /articles:", err);
       res.status(500).json(err);
@@ -83,7 +86,8 @@ app.put("/articles/:id", (req, res) => {
 app.delete("/articles/:id", (req, res) => {
   const id = req.params.id;
 
-  db.query("DELETE FROM articles WHERE id=?", [id], (err, result) => {
+  // Menggunakan placeholder $1 untuk PostgreSQL
+  db.query("DELETE FROM articles WHERE id=$1", [id], (err, result) => {
     if (err) {
       console.error("Error DELETE /articles:", err);
       res.status(500).json(err);
