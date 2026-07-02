@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="document" content="webprogaming">
+    <meta name="keywords" content="profil, transisi, animasi, portfolio">
+    <meta name="author" content="Uyut Fikri Nugroho">
+    <meta name="theme-color" content="#007bff">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <title>Profil Uyut Fikri Nugroho | Transisi & Animasi</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="brand">Uyut Fikri Nugroho</div>
+        <nav class="site-nav">
+            <a href="#home">Beranda</a>
+            <a href="#about">Tentang</a>
+            <a href="#hobi">Hobi</a>
+            <a href="#goals">Goal</a>
+            <a href="#favorite">Favorit</a>
+            <a href="#map-section">Lokasi</a>
+            <a href="#artikel">Artikel</a>
+            <button id="pwa-install-btn" class="install-btn" style="display: none;"><i class="fa-solid fa-download"></i> Pasang Aplikasi</button>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section id="home" class="section section-animate">
+            <div class="profile">
+                <div class="image-wrap">
+                    <input type="image" name="Uyut Fikri Nugroho" src="WhatsApp Image 2026-05-30 at 12.44.28.jpeg" alt="Foto Uyut Fikri Nugroho">
+                </div>
+                <div class="hero-text">
+                    <h1>Uyut Fikri Nugroho</h1>
+                    <p class="profile-text">Mahasiswa Informatika semester 4 di Universitas Nahdlatul Ulama Al-Ghozali Cilacap.
+                        Saya tinggal di Nusawungu, Cilacap, dan sedang mengembangkan kemampuan web programming,
+                        animasi, dan desain antarmuka.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section section-animate">
+            <h2>Tentang Saya</h2>
+            <p id="saya">Saya adalah mahasiswa Informatika semester 4 yang bersemangat dalam bidang pemrograman,
+                pengembangan web, dan animasi. Saya berusaha menjadi programmer handal dengan belajar berbagai bahasa
+                pemrograman, memahami algoritma, dan membuat proyek sederhana sebagai latihan. Di waktu luang saya
+                menikmati olahraga, bermain game, dan menjaga keseimbangan hidup dengan ibadah.</p>
+        </section>
+
+        <section id="hobi" class="section section-animate">
+            <h2>Hobi Saya</h2>
+            <ul class="hobi">
+                <li>Mencoba hal baru</li>
+                <li>Futsal</li>
+                <li>Games</li>
+                <li>Ibadah</li>
+            </ul>
+        </section>
+
+        <section id="goals" class="section section-animate">
+            <h2>My Top 3 Goals</h2>
+            <ol>
+                <li>Masuk Surga</li>
+                <li>Menguasai banyak bahasa pemrograman</li>
+                <li>Mendapatkan nilai A dalam mata kuliah Web Programming</li>
+            </ol>
+        </section>
+
+        <section id="favorite" class="section section-animate">
+            <h2>Favorite Things</h2>
+            <div class="table-wrap">
+                <table id="favorite">
+                    <thead>
+                        <tr>
+                            <th>Sport</th>
+                            <th>Movie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Football</td>
+                            <td>End Game</td>
+                        </tr>
+                        <tr>
+                            <td>Badminton</td>
+                            <td>Amazing Spider-Man 2</td>
+                        </tr>
+                        <tr>
+                            <td>Futsal</td>
+                            <td>John Wick</td>
+                        </tr>
+                        <tr>
+                            <td>Lari</td>
+                            <td>Oppenheimer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="map-section" class="section section-animate">
+            <h2>Lokasi Saya</h2>
+            <div id="map-container">
+                <div id="map"></div>
+            </div>
+            <div class="notification-panel">
+                <div class="notif-info">
+                    <i class="fa-solid fa-bell notif-icon"></i>
+                    <div class="notif-text">
+                        <h3>Aktifkan Notifikasi Profil</h3>
+                        <p>Dapatkan pemberitahuan langsung saat Uyut menambahkan artikel baru!</p>
+                    </div>
+                </div>
+                <button id="notif-btn" class="notif-btn">Aktifkan Notifikasi</button>
+            </div>
+        </section>
+
+        <section id="artikel" class="section section-animate article">
+            <h2>Artikel Saya</h2>
+            <div id="article-container"></div>
+            <div class="btn-wrapper">
+                <a href="../CMS/index.html">
+                    <button class="cms-btn">Buka CMS Artikel</button>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <h2>Let's Connect</h2>
+                <p>Terima kasih telah mengunjungi website profil saya. Hubungi saya jika ingin berdiskusi atau bekerja sama.</p>
+                <div class="footer-links">
+                    <a href="https://www.instagram.com/fikrigagahpol?igsh=aGVhbmhtMXpzcTd2" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://github.com/UyutFikriNugroho" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/vikri-nugroho-00868a364/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <h2>Contact</h2>
+                <form>
+                    <input type="text" placeholder="Nama">
+                    <input type="email" placeholder="Email">
+                    <input type="text" placeholder="Pesan">
+                    <button type="submit">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Uyut Fikri Nugroho</div>
+    </footer>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
